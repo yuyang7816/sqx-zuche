@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.app.shop.db.mapper.CarShopMapper">
+    <update id="updateShopEvaluateStar">
+        update car_shop cs
+        set cs.evaluate_count = (SELECT COUNT(*) FROM sys_evaluate WHERE shop_id = #{shopId} AND feedback_status = 1),
+            cs.evaluate_star  = COALESCE(
+                    (SELECT AVG(satisfaction_flag) FROM sys_evaluate WHERE shop_id = #{shopId} AND feedback_status = 1),
+                    5)
+        where cs.id = #{shopId}
+    </update>
+
+    <select id="getByModelId" resultType="com.sqx.app.shop.domain.vo.ShopByModelGetVo">
+        SELECT DISTINCT cs.*,
+                        ci.price,
+                        ci.seat_num,
+                        ci.gearbox,
+                        ci.vip_price,
+                        cb.brand_name,
+                        cm.model_name
+        FROM car_information ci
+                 LEFT JOIN car_shop cs ON ci.shop_id = cs.id
+                 LEFT JOIN car_brand cb ON ci.brand_id = cb.id
+                 LEFT JOIN car_model cm ON ci.model_id = cm.id
+        WHERE ci.model_id = #{modelId}
+          AND ci.status = 1
+          AND cs.status = 2
+        <if test="isTake != null">
+            and cs.is_take = #{isTake}
+        </if>
+        <if test="isBack != null">
+            and cs.is_back = #{isBack}
+        </if>
+    </select>
+</mapper>

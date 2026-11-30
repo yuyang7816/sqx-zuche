@@ -1,0 +1,431 @@
+{
+	"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "首页"
+					// #ifdef H5
+					,
+				"navigationStyle": "custom"
+				// #endif 
+			}
+		}, {
+			"path": "pages/my/index",
+			"style": {
+				"navigationBarTitleText": "我的",
+				"enablePullDownRefresh": false
+					// #ifdef H5
+					,
+				"navigationStyle": "custom"
+				// #endif 
+			}
+
+		}, {
+			"path": "pages/index/webView",
+			"style": {
+				"navigationBarTitleText": ""
+					// #ifdef H5
+					,
+				"navigationStyle": "custom"
+				// #endif 
+			}
+		}, {
+			"path": "pages/order/index",
+			"style": {
+				"navigationBarTitleText": "订单",
+				"enablePullDownRefresh": false
+					// #ifdef H5
+					,
+				"navigationStyle": "custom"
+				// #endif 
+			}
+		}, {
+			"path": "pages/public/login",
+			"style": {
+				"navigationBarTitleText": "登录"
+					// #ifdef H5
+					,
+				"navigationStyle": "custom"
+				// #endif 
+			}
+		},
+		{
+			"path": "pages/public/bind",
+			"style": {
+				"navigationBarTitleText": "换绑手机号"
+					// #ifdef H5
+					,
+				"navigationStyle": "custom"
+				// #endif 
+			}
+		},
+		{
+			"path": "pages/public/forgetPwd",
+			"style": {
+				"navigationBarTitleText": "重置密码"
+					// #ifdef H5
+					,
+				"navigationStyle": "custom"
+				// #endif 
+			}
+		},
+		{
+			"path": "pages/public/loginphone",
+			"style": {
+				"navigationBarTitleText": "登录"
+					// #ifdef H5
+					,
+				"navigationStyle": "custom"
+				// #endif 
+			}
+		},
+		{
+			"path": "pages/public/pwd",
+			"style": {
+				"navigationBarTitleText": "修改密码"
+					// #ifdef H5
+					,
+				"navigationStyle": "custom"
+				// #endif 
+			}
+		},
+		{
+			"path": "pages/public/register",
+			"style": {
+				"navigationBarTitleText": "注册"
+					// #ifdef H5
+					,
+				"navigationStyle": "custom"
+				// #endif 
+			}
+		}
+	],
+	"subPackages": [{
+		"root": "my",
+		"pages": [{
+				"path": "msg/msgList",
+				"style": {
+					"navigationBarTitleText": "消息"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			},{
+				"path": "msg/index",
+				"style": {
+					"navigationBarTitleText": "消息"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "msg/msgChat",
+				"style": {
+					"navigationBarTitleText": "联系用户"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "msg/imList",
+				"style": {
+					"navigationBarTitleText": "在线聊天"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "order/weizhangMsg",
+				"style": {
+					"navigationBarTitleText": "违章通知"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "order/contract",
+				"style": {
+					"navigationBarTitleText": "查看合同"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "order/checklist",
+				"style": {
+					"navigationBarTitleText": "验车单"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "zhaomu/zhaomu",
+				"style": {
+					"navigationBarTitleText": "店铺信息"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "setting/customer",
+				"style": {
+					"navigationBarTitleText": "在线客服"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "feedback/index",
+				"style": {
+					"navigationBarTitleText": "意见反馈"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "help/trainingList",
+				"style": {
+					"navigationBarTitleText": "帮助中心"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "help/trainingCenter",
+				"style": {
+					"navigationBarTitleText": ""
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "setting/help",
+				"style": {
+					"navigationBarTitleText": "帮助中心"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			},
+			{
+				"path": "setting/index",
+				"style": {
+					"navigationBarTitleText": "设置中心"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			},
+			{
+				"path": "setting/mimi",
+				"style": {
+					"navigationBarTitleText": "隐私政策"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			},
+			{
+				"path": "setting/xieyi",
+				"style": {
+					"navigationBarTitleText": "用户协议"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			},
+			{
+				"path": "setting/about",
+				"style": {
+					"navigationBarTitleText": "关于我们"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			},
+			{
+				"path": "setting/userphone",
+				"style": {
+					"navigationBarTitleText": "修改手机号"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "setting/chat",
+				"style": {
+					"navigationBarTitleText": "联系客服"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "car/car",
+				"style": {
+					"navigationBarTitleText": "我的车库",
+					"enablePullDownRefresh": true
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+
+			}, {
+				"path": "car/addCar",
+				"style": {
+					"navigationBarTitleText": "添加车辆",
+					"enablePullDownRefresh": false
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+
+			}, {
+				"path": "order/order",
+				"style": {
+					"navigationBarTitleText": "审核订单",
+					"enablePullDownRefresh": true
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+
+			}, {
+				"path": "order/details",
+				"style": {
+					"navigationBarTitleText": "订单详情",
+					"enablePullDownRefresh": false
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+
+			}, {
+				"path": "order/checkCar",
+				"style": {
+					"navigationBarTitleText": "验车单",
+					"enablePullDownRefresh": false
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+
+			}, {
+				"path": "wallet/wallet",
+				"style": {
+					"navigationBarTitleText": "我的钱包",
+					"enablePullDownRefresh": false
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+
+			}, {
+				"path": "wallet/tixian",
+				"style": {
+					"navigationBarTitleText": "提现",
+					"enablePullDownRefresh": false
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "wallet/zhifubao",
+				"style": {
+					"navigationBarTitleText": "提现账号",
+					"enablePullDownRefresh": false
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "wallet/moneydetail",
+				"style": {
+					"navigationBarTitleText": "资金明细",
+					"enablePullDownRefresh": false
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "wallet/cashList",
+				"style": {
+					"navigationBarTitleText": "提现记录",
+					"enablePullDownRefresh": false
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "wallet/settlement",
+				"style": {
+					"navigationBarTitleText": "订单对账",
+					"enablePullDownRefresh": true
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}
+		]
+	}],
+	"tabBar": {
+		"color": "#999999",
+		"selectedColor": "#557EFD",
+		"borderStyle": "black",
+		"backgroundColor": "#ffffff",
+		"list": [{
+				"pagePath": "pages/index/index",
+				"iconPath": "static/images/tabbar/index.png",
+				"selectedIconPath": "static/images/tabbar/index_s.png",
+				"text": "首页"
+			}, {
+				"pagePath": "pages/order/index",
+				"iconPath": "static/images/tabbar/order.png",
+				"selectedIconPath": "static/images/tabbar/order_s.png",
+				"text": "订单"
+			},
+			{
+				"pagePath": "pages/my/index",
+				"iconPath": "static/images/tabbar/my.png",
+				"selectedIconPath": "static/images/tabbar/my_s.png",
+				"text": "我的"
+			}
+		]
+	},
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "租车",
+		"navigationBarBackgroundColor": "#ffffff",
+		"backgroundColor": "#ffffff"
+	},
+	"uniIdRouter": {}
+}

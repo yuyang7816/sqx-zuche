@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.app.shop.db.mapper.CarShopIncomeDetailMapper">
+
+    <select id="getByShopId" resultType="java.math.BigDecimal">
+        select IFNULL(sum(amount), 0)
+        from car_shop_income_detail
+        where shop_id = #{shopId}
+          and opt = 1
+    </select>
+</mapper>

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.app.information.info.mapper.CarInformationMapper">
+    <select id="getPage" resultType="com.sqx.app.information.info.domain.vo.InformationInfoVo">
+        SELECT
+        info.*,
+        shop.shop_name,
+        shop.shop_img,
+        brand.brand_name,
+        model.model_name,
+        type.type_name,
+        color.color_name,
+        energy.energy_name,
+        struct.structure_name,
+        lt.light_type_name
+        FROM `car_information` info
+        LEFT JOIN `car_shop` shop ON info.shop_id = shop.id
+        LEFT JOIN `car_brand` brand ON info.brand_id = brand.id
+        LEFT JOIN `car_model` model ON info.model_id = model.id
+        LEFT JOIN `car_type` type ON info.type_id = type.id
+        LEFT JOIN `car_color` color ON info.color_id = color.id
+        LEFT JOIN `car_energy` energy ON info.energy_id = energy.id
+        LEFT JOIN `car_structure` struct ON info.structure_id = struct.id
+        LEFT JOIN `car_light_type` lt ON info.light_type_id = lt.id
+        <where>
+            <if test="param.shopId != null">
+                and info.shop_id = #{param.shopId}
+            </if>
+            <if test="param.shopName != null and param.shopName != ''">
+                and shop.shop_name like concat('%', #{param.shopName} ,'%')
+            </if>
+            <if test="param.brandId != null">
+                and info.brand_id = #{param.brandId}
+            </if>
+            <if test="param.modelId != null">
+                and info.model_id = #{param.modelId}
+            </if>
+            <if test="param.modelName != null">
+                and model.model_name like concat('%', #{param.modelName} ,'%')
+            </if>
+            <if test="param.typeId != null">
+                and info.type_id = #{param.typeId}
+            </if>
+            <if test="param.typeName != null">
+                and type.type_name like concat('%', #{param.typeName} ,'%')
+            </if>
+            <if test="param.licencePlate != null and param.licencePlate != ''">
+                and info.licence_plate like concat('%', #{param.licencePlate} ,'%')
+            </if>
+            <if test="param.colorId != null">
+                and info.color_id = #{param.colorId}
+            </if>
+            <if test="param.colorName != null">
+                and color.color_name like concat('%', #{param.colorName} ,'%')
+            </if>
+            <if test="param.energyId != null">
+                and info.energy_id = #{param.energyId}
+            </if>
+            <if test="param.structureId != null">
+                and info.structure_id  = #{param.structureId}
+            </if>
+            <if test="param.seatNum != null">
+                and info.seat_num = #{param.seatNum}
+            </if>
+            <if test="param.gearbox != null and param.gearbox != ''">
+                and info.gearbox like concat('%', #{param.gearbox},'%')
+            </if>
+            <if test="param.lightTypeId != null">
+                and info.light_type_id = #{param.lightTypeId}
+            </if>
+            <if test="param.bluetooth != null">
+                and info.bluetooth = #{param.bluetooth}
+            </if>
+            <if test="param.chargingPort != null and param.chargingPort != ''">
+                and info.charging_port like concat('%', #{param.chargingPort},'%')
+            </if>
+            <if test="param.fuelOil != null and param.fuelOil != ''">
+                and info.fuel_oil like concat('%', #{param.fuelOil},'%')
+            </if>
+            <if test="param.seatName != null and param.seatName != ''">
+                and info.seat_name like concat('%', #{param.seatName},'%')
+            </if>
+            <if test="param.skylight != null">
+                and info.skylight = #{param.skylight}
+            </if>
+            <if test="param.status != null">
+                and info.status = #{param.status}
+            </if>
+            <if test="param.languageType != null and param.languageType">
+                and info.language_type = #{param.languageType}
+            </if>
+            <if test="param.brandName != null">
+                and brand.brand_name like concat('%', #{param.brandName} ,'%')
+            </if>
+            <if test="param.isTake != null">
+                and shop.is_take = #{param.isTake}
+            </if>
+            <if test="param.isBack != null">
+                and shop.is_back = #{param.isBack}
+            </if>
+            <if test="param.shopStatus != null">
+                and shop.status = #{param.shopStatus}
+            </if>
+        </where>
+            <choose>
+                <when test="param.priceSort != null and param.priceSort != ''">
+                    <choose>
+                        <when test="param.priceSort == '1' or param.priceSort == 1">
+                            ORDER BY CAST(info.price AS DECIMAL(20,2)) ASC
+                        </when>
+                        <when test="param.priceSort == '2' or param.priceSort == 2">
+                            ORDER BY CAST(info.price AS DECIMAL(20,2)) DESC
+                        </when>
+                        <otherwise>
+                            ORDER BY info.create_time DESC
+                        </otherwise>
+                    </choose>
+                </when>
+                <otherwise>
+                    ORDER BY info.create_time DESC
+                </otherwise>
+            </choose>
+    </select>
+
+    <select id="getInfo" resultType="com.sqx.app.information.info.domain.vo.InformationInfoVo">
+        SELECT info.*,
+               shop.shop_name,
+               shop.shop_img,
+               brand.brand_name,
+               model.model_name,
+               type.type_name,
+               color.color_name,
+               energy.energy_name,
+               struct.structure_name,
+               lt.light_type_name
+        FROM `car_information` info
+                 LEFT JOIN `car_shop` shop ON info.shop_id = shop.id
+                 LEFT JOIN `car_brand` brand ON info.brand_id = brand.id
+                 LEFT JOIN `car_model` model ON info.model_id = model.id
+                 LEFT JOIN `car_type` type ON info.type_id = type.id
+                 LEFT JOIN `car_color` color ON info.color_id = color.id
+                 LEFT JOIN `car_energy` energy ON info.energy_id = energy.id
+                 LEFT JOIN `car_structure` struct ON info.structure_id = struct.id
+                 LEFT JOIN `car_light_type` lt ON info.light_type_id = lt.id
+        WHERE info.id = #{informationId}
+    </select>
+
+    <select id="bookCarList" resultType="com.sqx.app.information.info.domain.vo.BookCarVo">
+        SELECT
+        info.*,
+        shop.shop_name,
+        ST_DISTANCE_SPHERE(POINT(shop.lng, shop.lat), POINT(#{bookCarBo.lng}, #{bookCarBo.lat})) AS distance
+        FROM
+        `car_information` info
+        LEFT JOIN `car_shop` shop ON info.shop_id = shop_id
+        WHERE shop.city = #{bookCarBo.sourceCity}
+        <if test="bookCarBo.called != null">
+            AND shop.called = #{bookCarBo.called}
+        </if>
+        <if test="bookCarBo.brandId != null">
+            AND info.brand_id = #{bookCarBo.brandId}
+        </if>
+        <if test="bookCarBo.typeId != null">
+            AND info.type_id = #{bookCarBo.typeId}
+        </if>
+        <choose>
+            <when test="bookCarBo.sortBy == 'distance'">
+                ORDER BY distance ${bookCarBo.sortOrder}
+            </when>
+            <when test="bookCarBo.sortBy == 'price' and (bookCarBo.sortOrder == 'asc' or bookCarBo.sortOrder == 'desc')">
+                ORDER BY CAST(info.price AS DECIMAL(20,2)) ${bookCarBo.sortOrder}
+            </when>
+            <when test="bookCarBo.sortBy == 'create_time' and (bookCarBo.sortOrder == 'asc' or bookCarBo.sortOrder == 'desc')">
+                ORDER BY info.create_time ${bookCarBo.sortOrder}
+            </when>
+            <otherwise>
+                ORDER BY info.create_time DESC
+            </otherwise>
+        </choose>
+    </select>
+    <select id="listShopIdByModelId" resultType="java.lang.Long">
+        SELECT DISTINCT shop_id
+        FROM car_information
+        WHERE model_id = #{modelId}
+    </select>
+</mapper>

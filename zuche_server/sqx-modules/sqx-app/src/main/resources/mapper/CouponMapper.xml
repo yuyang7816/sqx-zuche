@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.app.coupon.coupon.db.mapper.CouponMapper">
+
+    <select id="pageInfo" resultType="com.sqx.app.coupon.coupon.domain.vo.CouponVo">
+        SELECT
+            c.*,
+            EXISTS (SELECT * FROM user_coupon WHERE user_id = #{param.userId} AND coupon_id = c.id) as isReceive
+        FROM coupon c
+        <where>
+            <if test="param.type != null">
+                and c.type = #{param.type}
+            </if>
+            <if test="param.status != null">
+                and c.status = #{param.status}
+            </if>
+            <if test="param.issueType != null">
+                and c.issue_type = #{param.issueType}
+            </if>
+        </where>
+        ORDER BY c.create_time DESC
+    </select>
+    <select id="pageInfo1" resultType="com.sqx.app.coupon.coupon.domain.vo.CouponVo">
+        SELECT
+        c.*,
+        EXISTS (SELECT * FROM user_coupon WHERE user_id = #{param.userId} AND coupon_id = c.id) as isReceive
+        FROM coupon c
+        <where>
+            <if test="param.issueType == null">
+                and c.issue_type = 0
+            </if>
+            <if test="param.type != null">
+                and c.type = #{param.type}
+            </if>
+            <if test="param.status != null">
+                and c.status = #{param.status}
+            </if>
+            <if test="param.issueType != null">
+                and c.issue_type = #{param.issueType}
+            </if>
+        </where>
+        ORDER BY c.create_time DESC
+    </select>
+</mapper>

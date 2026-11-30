@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.app.order.mapper.CarOrderMapper">
+    <select id="getPage" resultType="com.sqx.app.order.domain.vo.OrderInfoVo">
+        SELECT
+        co.*,
+        cm.model_name,
+        tb.user_name as userName
+        FROM
+        `car_order` co
+        LEFT JOIN `car_information` ci ON co.car_info_id = ci.id
+        LEFT JOIN `car_model` cm ON ci.model_id = cm.id
+        LEFT JOIN tb_user tb ON co.user_id = tb.user_id
+        where 1 = 1
+        <if test="param.orderStatus != null and param.orderStatus != ''">
+            and co.order_status = #{param.orderStatus}
+        </if>
+        <if test="param.userId != null">
+            and co.user_id = #{param.userId}
+        </if>
+        <if test="param.shopId != null and param.shopId != ''">
+            and co.shop_id = #{param.shopId}
+        </if>
+        <if test="param.userName != null and param.userName != ''">
+            and tb.user_name like concat('%',#{param.userName},'%')
+        </if>
+        <if test="param.orderNo != null and param.orderNo != ''">
+            and co.order_no = #{param.orderNo}
+        </if>
+        <if test="param.shopName != null and param.shopName != ''">
+            and co.shop_name like concat('%',#{param.shopName},'%')
+        </if>
+        <if test="param.startTime != null and param.startTime != ''">
+            and co.create_time &gt;= #{param.startTime}
+        </if>
+        <if test="param.endTime != null and param.endTime != ''">
+            and co.create_time &lt;= #{param.endTime}
+        </if>
+        order by co.create_time desc
+    </select>
+
+    <select id="getPages" resultType="com.sqx.app.order.domain.vo.OrderInfoVo">
+        SELECT
+        co.*,
+        cm.model_name
+        FROM
+        `car_order` co
+        LEFT JOIN `car_information` ci ON co.car_info_id = ci.id
+        LEFT JOIN `car_model` cm ON ci.model_id = cm.id
+        where 1 = 1 and co.order_status != 1
+        <if test="param.orderStatus != null and param.orderStatus != ''">
+            and co.order_status = #{param.orderStatus}
+        </if>
+        <if test="param.userId != null">
+            and co.user_id = #{param.userId}
+        </if>
+        <if test="param.shopId != null and param.shopId != ''">
+            and co.shop_id = #{param.shopId}
+        </if>
+        <if test="param.isApproval != null">
+            and co.is_approval = #{param.isApproval}
+        </if>
+        order by co.create_time desc
+    </select>
+
+    <select id="getInfo" resultType="com.sqx.app.order.domain.vo.OrderInfoVo">
+        SELECT co.*,
+               cm.model_name
+        FROM `car_order` co
+                 LEFT JOIN `car_information` ci ON co.car_info_id = ci.id
+                 LEFT JOIN `car_model` cm ON ci.model_id = cm.id
+        where 1 = 1
+          and co.id = #{param.orderId}
+    </select>
+    <select id="selectTodayMoney" resultType="java.math.BigDecimal">
+        SELECT IFNULL(SUM(total_profit), 0) as today_income
+        FROM (
+        <!-- 1. 主表基础收益 -->
+        SELECT
+        (IFNULL(co.actual_price, 0) - IFNULL(co.deposit_price, 0)
+        - IFNULL(co.violation_rule_deposit_price, 0)
+        - IFNULL(co.fine_amount, 0) - IFNULL(co.deduct_deposit, 0)) as total_profit
+        FROM car_order co
+        WHERE co.shop_id = #{shopId}
+        AND co.order_is_pay = 1
+        AND DATE(co.create_time) = CURDATE()
+
+        UNION ALL
+
+        <!-- 2. 关联查询：修改租期收益 -->
+        SELECT
+        IFNULL(ml.actual_money, 0) as total_profit
+        FROM car_order co
+        JOIN modify_lease ml ON co.id = ml.order_id
+        WHERE co.shop_id = #{shopId}
+        AND ml.lease_is_pay = 1
+        AND DATE(ml.create_time) = CURDATE()
+
+        UNION ALL
+
+        <!-- 3. 关联查询：续租收益 -->
+        SELECT
+        IFNULL(ri.renew_price, 0) as total_profit
+        FROM car_order co
+        JOIN renew_info ri ON co.id = ri.order_id
+        WHERE co.shop_id = #{shopId}
+        AND ri.is_pay = 1
+        AND DATE(ri.create_time) = CURDATE()
+        ) as combined_data
+    </select>
+    <select id="selectMonthMoney" resultType="java.math.BigDecimal">
+        SELECT IFNULL(SUM(total_profit), 0) as month_income
+        FROM (
+        <!-- 1. 主表基础收益 -->
+        SELECT
+        (IFNULL(co.actual_price, 0) - IFNULL(co.deposit_price, 0) - IFNULL(co.violation_rule_deposit_price, 0) -
+        IFNULL(co.fine_amount, 0) - IFNULL(co.deduct_deposit, 0)) as total_profit
+        FROM car_order co
+        WHERE co.shop_id = #{shopId}
+        AND co.order_is_pay = 1
+        <!-- 筛选本月：从本月1号 00:00:00 开始 -->
+        AND co.create_time >= DATE_FORMAT(NOW(), '%Y-%m-01 00:00:00')
+
+        UNION ALL
+
+        <!-- 2. 关联查询：修改租期收益 -->
+        SELECT
+        IFNULL(ml.actual_money, 0) as total_profit
+        FROM car_order co
+        JOIN modify_lease ml ON co.id = ml.order_id
+        WHERE co.shop_id = #{shopId}
+        AND ml.lease_is_pay = 1
+        AND ml.create_time >= DATE_FORMAT(NOW(), '%Y-%m-01 00:00:00')
+
+        UNION ALL
+
+        <!-- 3. 关联查询：续租收益 -->
+        SELECT
+        IFNULL(ri.renew_price, 0) as total_profit
+        FROM car_order co
+        JOIN renew_info ri ON co.id = ri.order_id
+        WHERE co.shop_id = #{shopId}
+        AND ri.is_pay = 1
+        AND ri.create_time >= DATE_FORMAT(NOW(), '%Y-%m-01 00:00:00')
+        ) as combined_data
+    </select>
+    <select id="selectFundsByUserId" resultType="java.math.BigDecimal">
+        select IFNULL(SUM(IFNULL(deposit_price, 0) + IFNULL(violation_rule_deposit_price, 0)), 0) as totalProfit
+        from car_order
+        where user_id = #{userId}
+          and order_status in (2, 3)
+    </select>
+    <select id="sumAmount" resultType="java.math.BigDecimal">
+        select IFNULL(SUM(IFNULL(actual_price, 0) + IFNULL(fine_amount,0) + IFNULL(deduct_deposit,0)),0) as totalProfit
+        from car_order
+        <where>
+            <if test="startTime != null">
+                and create_time >= #{startTime}
+            </if>
+            <if test="endTime != null">
+                and create_time &lt;= #{endTime}
+            </if>
+            and order_status in (2,3,4)
+        </where>
+    </select>
+</mapper>

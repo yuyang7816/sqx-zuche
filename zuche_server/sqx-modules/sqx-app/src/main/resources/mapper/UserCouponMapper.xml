@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.app.coupon.user.db.mapper.UserCouponMapper">
+
+    <select id="pageInfo" resultType="com.sqx.app.coupon.user.domain.vo.UserCouponVo">
+        SELECT
+            uc.*,
+            u.user_name,
+            u.phone,
+            u.avatar
+        FROM
+            user_coupon AS uc
+        LEFT JOIN tb_user AS u ON uc.user_id = u.user_id
+        <where>
+            <if test="param.userId != null">
+                and uc.user_id = #{param.userId}
+            </if>
+            <if test="param.userName != null and param.userName != ''">
+                and u.user_name = #{param.userName}
+            </if>
+            <if test="param.phone != null and param.phone != ''">
+                and u.phone = #{param.phone}
+            </if>
+            <if test="param.status != null">
+                and uc.status = #{param.status}
+            </if>
+        </where>
+        order by uc.create_time desc
+    </select>
+
+    <select id="userCoupon" resultType="com.sqx.app.coupon.user.domain.vo.UserCouponVo">
+        SELECT
+            uc.*,
+            c.description
+        FROM
+            user_coupon uc
+        LEFT JOIN coupon c ON uc.coupon_id = c.id
+        where uc.user_id = #{param.userId}
+        <if test="param.status != null">
+            and uc.status = #{param.status}
+        </if>
+        ORDER BY uc.create_time DESC
+    </select>
+    <select id="sumAmount" resultType="java.math.BigDecimal">
+        SELECT
+        IFNULL(SUM(amount), 0)
+        FROM
+        user_coupon
+        <where>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+            <if test="startTime != null and endTime != null">
+                and create_time between #{startTime} and #{endTime}
+            </if>
+        </where>
+    </select>
+</mapper>

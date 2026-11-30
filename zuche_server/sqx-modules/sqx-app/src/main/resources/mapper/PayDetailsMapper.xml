@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.app.payDetails.mapper.PayDetailsMapper">
+
+    <update id="updateState">
+        update pay_details
+        set `state`=#{state},
+            pay_time=#{time},
+            trade_no=#{tradeNo}
+        where id = #{id}
+    </update>
+    <select id="selectByOrderNo" resultType="com.sqx.app.payDetails.domain.entity.PayDetails">
+        select * from pay_details where order_no=#{orderNo}
+    </select>
+    <select id="sumAmount" resultType="java.math.BigDecimal">
+        select IFNULL(sum(amount),0) AS amount from pay_details
+        <where>
+            <if test="channel != null and channel !=''">
+                and platform=#{channel}
+            </if>
+            <if test="startTime != null">
+                and pay_time >= #{startTime}
+            </if>
+            <if test="endTime != null">
+                and pay_time &lt;= #{endTime}
+            </if>
+                and `state` = 1
+        </where>
+    </select>
+    <select id="pageInfo" resultType="com.sqx.app.payDetails.domain.vo.PayDetailsVo">
+        select pd.*, u.user_name AS userName, u.avatar AS avatar, u.phone AS phone
+        from pay_details pd
+        left join tb_user u on pd.user_id = u.user_id
+        <where>
+        <if test="param.userId != null">
+            and pd.user_id = #{param.userId}
+        </if>
+        <if test="param.userName != null">
+            and u.user_name like concat('%',#{param.userName},'%')
+        </if>
+        <if test="param.platform != null">
+            and pd.platform = #{param.platform}
+        </if>
+        <if test="param.tradeType != null">
+            and pd.trade_type = #{param.tradeType}
+        </if>
+        <if test="param.orderNo != null">
+            and pd.order_no = #{param.orderNo}
+        </if>
+        <if test="param.tradeNo != null">
+            and pd.trade_no = #{param.tradeNo}
+        </if>
+        <if test="param.businessType != null">
+            and pd.business_type = #{param.businessType}
+        </if>
+        <if test="param.state != null">
+            and pd.`state` = #{param.state}
+        </if>
+        <if test="param.startTime != null and param.startTime != ''">
+            and pd.create_time >= STR_TO_DATE(#{param.startTime}, '%Y-%i-%s')
+        </if>
+        <if test="param.endTime != null and param.endTime != ''">
+            and pd.create_time &lt;= STR_TO_DATE(#{param.startTime}, '%Y-%i-%s')
+        </if>
+        <if test="param.phone != null">
+            and u.phone like concat('%',#{param.phone},'%')
+        </if>
+        </where>
+        order by pd.create_time desc
+    </select>
+    <select id="sumAmount1" resultType="java.util.Map">
+        SELECT
+        platform AS platform,
+        IFNULL(SUM(amount), 0) AS amount
+        FROM pay_details
+        <where>
+            <if test="startTime != null">
+                AND pay_time >= #{startTime}
+            </if>
+            <if test="endTime != null">
+                AND pay_time &lt;= #{endTime}
+            </if>
+            AND `state` = 1
+        </where>
+        GROUP BY platform
+    </select>
+</mapper>
